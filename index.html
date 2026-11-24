@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>daisyUI not-prose restyle</title>
+<link id="css" href="https://cdn.jsdelivr.net/npm/daisyui@5.8.2/daisyui.css" rel="stylesheet">
+</head>
+<body>
+<p>CSS: <b id="state">daisyUI 5.8.2 as published</b></p>
+<p>Press "Toggle a class on body" a few times, then "Use the fix", then "Toggle a class on body" again.</p>
+<p>Last toggle (style and layout): <b id="time">–</b></p>
+<button type="button" class="btn" id="toggle">Toggle a class on body</button>
+<button type="button" class="btn" id="fix">Use the fix</button>
+<table><tbody id="rows"></tbody></table>
+<script>
+  rows.innerHTML = ('<tr>' + '<td>cell</td>'.repeat(8) + '</tr>').repeat(500);
+  toggle.onclick = () => {
+    let start = performance.now();
+    document.body.classList.toggle('some-class');
+    document.body.offsetHeight; // run style and layout now, so the time includes them
+    time.textContent = `${(performance.now() - start).toFixed(1)} ms`;
+  };
+  // The same CSS with `[class~="not-prose"]` changed to `.not-prose` in button.css.
+  fix.onclick = async () => {
+    let link = document.getElementById('css');
+    let style = document.createElement('style');
+    style.textContent = (await (await fetch(link.href)).text()).replaceAll('[class~=not-prose]', '.not-prose');
+    link.replaceWith(style);
+    state.textContent = 'daisyUI 5.8.2 with .not-prose';
+    fix.disabled = true;
+  };
+</script>
+</body>
+</html>

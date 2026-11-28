@@ -20,13 +20,13 @@
     document.body.offsetHeight; // run style and layout now, so the time includes them
     time.textContent = `${(performance.now() - start).toFixed(1)} ms`;
   };
-  // The same CSS with `[class~="not-prose"]` changed to `.not-prose` in button.css.
+  // The same CSS with the not-prose part removed from the .prose .btn rule in button.css.
   fix.onclick = async () => {
     let link = document.getElementById('css');
     let style = document.createElement('style');
-    style.textContent = (await (await fetch(link.href)).text()).replaceAll('[class~=not-prose]', '.not-prose');
+    style.textContent = (await (await fetch(link.href)).text()).replaceAll(':not(:where([class~=not-prose],[class~=not-prose] *))', '');
     link.replaceWith(style);
-    state.textContent = 'daisyUI 5.8.2 with .not-prose';
+    state.textContent = 'daisyUI 5.8.2 without the not-prose part';
     fix.disabled = true;
   };
 </script>
